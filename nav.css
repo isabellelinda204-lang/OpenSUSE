@@ -1,0 +1,88 @@
+/* NAVBAR */
+/* Barra de navegação no topo */
+.navbar {
+  width: 100%;               /* ocupa toda a largura da página */
+  background: #0a0a0a;       /* cor de fundo preta escura */
+  padding: 15px 5%;          /* espaço interno, em cima/baixo 15px e laterais 5% da tela */
+  display: flex;             /* organiza os itens em linha */
+  align-items: center;       /* alinha verticalmente ao centro */
+  justify-content: space-between; /* separa os itens nas extremidades */
+  position: sticky;          /* fica grudada no topo quando rolar a página */
+  top: 0;                    /* distância do topo */
+}
+
+/* Links da navbar */
+.navbar a {
+  color: #eee;               /* cor do texto */
+  text-decoration: none;     /* tira o sublinhado */
+  transition: 0.3s;          /* deixa a mudança de cor suave */
+}
+
+/* Efeito ao passar o mouse nos links */
+.navbar a:hover {
+  color: #6fdc6f;            /* muda a cor quando passa o mouse */
+}
+
+/* SEÇÃO PRINCIPAL */
+/* Conteúdo principal da página */
+main.info-section {
+  min-height: 100vh;         /* altura mínima = altura da tela */
+  display: flex;             /* organiza texto e imagem lado a lado */
+  align-items: center;       /* centraliza verticalmente */
+  justify-content: center;   /* centraliza horizontalmente */
+  padding: 80px 10%;         /* espaço interno em volta */
+  gap: 60px;                 /* espaço entre texto e imagem */
+}
+
+/* Conteúdo de texto */
+.text-content {
+  flex: 1;                   /* ocupa metade do espaço disponível */
+  max-width: 600px;          /* largura máxima */
+  animation: fadeIn 1s ease forwards; /* efeito de aparecer suavemente */
+}
+
+.text-content h1 {
+  font-size: 48px;           /* tamanho do título */
+  color: #6fdc6f;            /* cor verde clara */
+  margin-bottom: 20px;       /* espaço embaixo do título */
+}
+
+.text-content p {
+  line-height: 1.7;          /* altura das linhas do parágrafo */
+  color: #ccc;               /* cor do texto */
+  text-align: justify;       /* justifica o texto */
+}
+
+/* IMAGEM */
+.image-side {
+  flex: 1;                   /* ocupa metade do espaço */
+  display: flex;
+  justify-content: center;   /* centraliza horizontalmente */
+  animation: fadeIn 1.2s ease forwards; /* efeito de aparecer suavemente */
+}
+
+.image-side img {
+  max-width: 90%;            /* largura máxima da imagem */
+  border-radius: 10px;       /* cantos arredondados */
+  transition: 0.3s;          /* transição suave para hover */
+}
+
+/* ANIMAÇÃO */
+/* Fade in para os elementos */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); } /* começa invisível e descendo 20px */
+  to   { opacity: 1; transform: translateY(0); }    /* termina visível e na posição original */
+}
+
+/* RESPONSIVO */
+/* Ajustes para telas menores (como celular) */
+@media (max-width: 900px) {
+  main.info-section {
+    flex-direction: column; /* empilha o texto e a imagem */
+    text-align: center;     /* centraliza o texto */
+  }
+
+  .text-content h1 { 
+    font-size: 36px;        /* título menor pra caber na tela */
+  }
+}

@@ -1,0 +1,171 @@
+/* IMPORTA FONTE */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* CONFIGURAÇÃO GERAL */
+body {
+    margin: 0;                   /* tira a margem padrão do navegador */
+    font-family: Poppins, sans-serif; /* fonte usada no site */
+    background: #010101;         /* fundo preto escuro */
+    color: #eee;                 /* cor do texto padrão */
+}
+
+/* HEADER */
+header {
+    max-width: 90%;              /* largura máxima */
+    margin: auto;                /* centraliza horizontalmente */
+    padding: 20px 0;             /* espaço em cima e embaixo */
+    display: flex;               /* organiza os itens em linha */
+    justify-content: space-between; /* separa os itens nas extremidades */
+    align-items: center;         /* alinha verticalmente */
+}
+header .logo {
+    color: #8bc34a;              /* cor do logo */
+    font-weight: 600;            /* peso da fonte */
+    font-size: 22px;             /* tamanho da fonte */
+    text-decoration: none;       /* tira sublinhado */
+}
+header .menu {
+    list-style: none;            /* remove bolinhas da lista */
+    display: flex;               /* organiza os links em linha */
+    gap: 20px;                   /* espaço entre os links */
+    padding: 0;                  /* remove padding padrão */
+}
+
+/* SLIDER */
+.slider {
+    height: 100vh;               /* altura da tela inteira */
+    position: relative;          /* necessário pra posicionamento interno */
+    margin-top: -50px;           /* ajusta pra ficar certinho com navbar */
+}
+.slider .list .item {
+    position: absolute;          /* sobrepõe todos os slides */
+    inset: 0;                    /* ocupa todo o espaço do slider */
+    opacity: 0;                  /* invisível por padrão */
+    transition: .5s;             /* transição suave ao mudar slides */
+}
+.slider .list .item.active { 
+    opacity: 1;                  /* slide visível */
+    z-index: 10;                 /* fica acima dos outros */
+}
+.slider .list .item img {
+    width: 100%;                 /* ocupa toda a largura do slide */
+    height: 100%;                /* ocupa toda a altura do slide */
+    object-fit: cover;           /* a imagem preenche sem deformar */
+}
+.slider .list .item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #000 40%, transparent); /* sombra sobre a imagem */
+}
+
+/* CONTEÚDO DO SLIDE */
+.slider .list .item .content {
+    position: absolute;
+    top: 10%;                    /* distância do topo */
+    left: 10%;                   /* distância da esquerda */
+    width: 500px;                /* largura do conteúdo */
+    max-width: 80%;              /* largura máxima proporcional */
+    z-index: 1;                  /* fica acima da sombra */
+}
+.slider h2 { 
+    font-size: 70px; 
+    margin: 0; 
+}
+
+/* ANIMAÇÃO DO CONTEÚDO */
+@keyframes show {
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.item.active h2,
+.item.active p,
+.item.active .btn {
+    opacity: 0;                  /* começa invisível */
+    transform: translateY(30px); /* começa deslocado pra baixo */
+    filter: blur(20px);           /* começa borrado */
+    animation: show .8s forwards; /* animação de aparecer */
+}
+.item.active h2 { animation-delay: .3s; }         /* delay do título */
+.item.active p:nth-of-type(1) { animation-delay: .5s; } /* delay do primeiro parágrafo */
+.item.active p:nth-of-type(2) { animation-delay: .7s; } /* delay do segundo parágrafo */
+.item.active .btn { animation-delay: .9s; }      /* delay do botão */
+
+/* BOTÃO */
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 25px;
+    background: #fff;
+    color: #000;
+    border: 2px solid #000;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: .3s;
+    position: relative;
+    z-index: 2;
+}
+.btn:hover { background: #000; color: #fff; }
+
+/* MINIATURAS */
+.thumbnail {
+    position: absolute;
+    bottom: 50px;
+    width: 100%;
+    padding: 0 50px;
+    display: flex;
+    gap: 10px;
+    overflow: auto;               /* permite rolar horizontalmente */
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+}
+.thumbnail::-webkit-scrollbar { width: 0; }       /* esconde a barra de rolagem */
+.thumbnail .item {
+    width: 150px;
+    height: 220px;
+    flex-shrink: 0;                /* não encolhe ao rolar */
+    filter: brightness(.5);        /* miniaturas mais escuras por padrão */
+    transition: .3s;
+}
+.thumbnail .item.active { filter: brightness(1.5); } /* miniatura ativa mais clara */
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* RESPONSIVO SLIDER */
+@media (max-width: 678px) {
+    .thumbnail { justify-content: flex-start; }
+    .slider h2 { font-size: 60px; }
+    .arrows { top: 10%; }
+}
+
+/* PÁGINAS INTERNAS */
+.side-layout {
+    display: flex;               /* texto e imagem lado a lado */
+    height: 100vh;
+}
+.side-layout .text-content {
+    flex: 1;
+    padding: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;     /* centraliza verticalmente */
+}
+.side-layout h1 { color: #8bc34a; font-size: 42px; }
+.side-layout p { line-height: 1.7; text-align: justify; }
+.side-layout .image-side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* RESPONSIVO PÁGINAS INTERNAS */
+@media (max-width: 900px) {
+    .side-layout { flex-direction: column; height: auto; }
+    .side-layout .image-side { height: 40vh; }
+    .side-layout .text-content { padding: 40px 20px; }
+    .side-layout h1 { font-size: 32px; }
+}
